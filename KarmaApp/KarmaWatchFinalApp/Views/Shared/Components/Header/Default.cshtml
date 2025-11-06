@@ -1,0 +1,47 @@
+﻿@model HeaderVM
+
+
+<header>
+	<div class="container">
+		<div class="header-top">
+			<div class="row align-items-center">
+				<div class="col-lg-5">
+					<nav>
+						<a asp-controller="Home" asp-action="Index">Home</a>
+						<a asp-controller="Shop" asp-action="Index">Shop</a>
+						<a asp-controller="Blog" asp-action="Index">Blog</a>
+						<a asp-controller="About" asp-action="Index">About</a>
+						<a asp-controller="Contact" asp-action="Index">Contact</a>
+					</nav>
+				</div>
+				<div class="col-lg-2">
+					<div class="logo">
+						<h2 style="font-family: 'Dancing Script', cursive; font-weight: 700; color: #B76E79; font-size: 40px;">Karma</h2>
+						<h2 style="font-family: 'Dancing Script', cursive; font-weight: 400; color: #3E4A59; font-size: 36px;">Watch</h2>
+					</div>
+				</div>
+				<div class="col-lg-5">
+					<div class="header-right">
+						@if (Model.UserFullName is not null) @*User.Identity.IsAuthenticated*@
+						{
+							<a href="#">@Model.UserFullName</a>
+							<form asp-controller="Account" asp-action="Logout" asp-route-userId="@Model.UserId" style="display: inline;">
+								<input type="submit" value="Logout" style="background-color:brown; color:white;border:none" />
+							</form>
+						}
+						else
+						{
+							<a asp-controller="Account" asp-action="Login">Login</a>
+							<a asp-controller="Account" asp-action="Register">Register</a>
+						}
+						
+						<a asp-controller="Wishlist" asp-action="Index"><i class="fa-regular fa-heart"></i> Wishlist <span>(<span style="width:18px;display:inline-block;padding-right:4px" class="wishlist-count">@Model.WishlistCount</span>)</span></a>
+						<a asp-controller="Cart" asp-action="Index"><i class="fa-solid fa-cart-shopping"></i> Cart <span>(<span style="width:18px;display:inline-block;padding-right:4px" class="basket-count">@Model.BasketCount</span>)</span></a>
+					</div>
+				</div>
+			</div>
+			<hr>
+
+		</div>
+	</div>
+</header>

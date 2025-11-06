@@ -1,0 +1,126 @@
+﻿	@model ProductEditVM
+
+
+
+		
+@{
+    ViewData["Title"] = "Edit";
+}
+<style>
+    .container {
+        background-color: #fff;
+        padding: 20px;
+    }
+
+    .product-image {
+        width: 201px;
+        height: 190px;
+        border-radius: 5px;
+    }
+
+    .active-image {
+        border: 3px solid greenyellow;
+    }
+
+    .image-delete {
+        position: relative;
+        margin-top: 20px;
+        text-align: center;
+    }
+
+        .image-delete button {
+            margin: 5px auto;
+            display: block;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .image-delete:hover button {
+            opacity: 1;
+        }
+
+        .image-delete .btn {
+            width: 150px;
+        }
+
+    textarea {
+        height: 200px !important;
+        font-size: 17px !important;
+    }
+</style>
+
+<div class="container mt-5">
+    @if (Model.Images.Count() != 0)
+    {
+        <div class="d-flex flex-wrap">
+            @foreach (var item in Model.Images)
+            {
+                <div class="image-delete mx-1">
+                    <img class="product-image @(item.IsMain ? "active-image" : "")" src="~/assets/img/product/@item.Image" alt="Product Image">
+
+                    @if (!item.IsMain)
+                    {
+                        <form method="post" action="@Url.Action("SetMainImage", "Product")">
+                            <input type="hidden" name="ProductId" value="@Model.Id" />
+                            <input type="hidden" name="ImageId" value="@item.Id" />
+                            <button type="submit" class="btn btn-warning">Set As Main</button>
+                        </form>
+                    }
+                    @if (!item.IsMain)
+                    {
+                        <button data-id="@item.Id" id="deleteBtn" class="btn btn-danger btn-sm">Delete</button>
+                    }
+                </div>
+            }
+        </div>
+    }
+
+    <form style="width: 70%;" class="forms-sample" asp-action="Edit" method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <div class="form-group mt-3">
+            <label asp-for="Name">Name</label>
+            <input asp-for="Name" class="form-control" />
+            <span class="text-danger" asp-validation-for="Name"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Price">Price</label>
+            <input type="number" step="any" min="0.01" asp-for="Price" class="form-control" />
+            <span class="text-danger" asp-validation-for="Price"></span>
+        </div>
+
+        <div class="form-group mt-3">
+            <label for="formFile" class="form-label my-2">Description</label>
+            <textarea class="form-control" id="customFile" asp-for="@Model.Description"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="CategoryId">Categories</label>
+            <select asp-for="CategoryId" asp-items="@ViewBag.categories" class="form-control">
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Photos">Image</label>
+            <input asp-for="Photos" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-primary mr-2">Submit</button>
+        <a class="btn btn-light" asp-action="Index">Back</a>
+    </form>
+</div>
+<script>
+    $(document).ready(function () {
+        $("form").submit(function (event) {
+            var price = parseFloat($("#Price").val());
+            if (price <= 0) {
+                event.preventDefault(); // Prevent form submission
+                alert("Price must be greater than 0.");
+            }
+        });
+    });
+
+</script>
+@section script {
+    <script src="~/admin/product.js"></script>
+}
